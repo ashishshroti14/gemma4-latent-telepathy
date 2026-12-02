@@ -13,6 +13,8 @@ Using a **1.3-second closed-form geometric Ridge alignment** and a bit-exact Gem
 
 ![Four Scenarios Tested](assets/telepathy_social_scenarios.png)
 
+![Empirical Curves: Scaling, Layer Depth, and Safety Monitoring](assets/telepathy_social_graphs.png)
+
 ![Flagship 2x2 Showcase](assets/telepathy_fig1_flagship_overview.png)
 
 > 🎬 **20-Second Broadcast Explainer Video:** [`assets/gemma4_telepathy_demo.mp4`](assets/gemma4_telepathy_demo.mp4)
