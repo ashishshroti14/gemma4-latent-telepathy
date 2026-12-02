@@ -9,6 +9,10 @@ Can two distinct open-weight models communicate directly via continuous latent v
 
 Using a **1.3-second closed-form geometric Ridge alignment** and a bit-exact Gemma-4 `per_layer_inputs` (PLE) continuous-injection protocol (`max_diff = 0.000000`), we demonstrate direct mind-to-mind communication across scales, architectures, modalities, and multi-agent teams — paired with strict `0.0%` **Shuffled-Sham** and **Gaussian Noise** causal controls and an **AI Safety "Telepathy Wiretap" Stealth Audit**.
 
+![Plain-English Overview: Direct Model-to-Model Vector Transfer](assets/telepathy_social_hero.png)
+
+![Four Scenarios Tested](assets/telepathy_social_scenarios.png)
+
 ![Flagship 2x2 Showcase](assets/telepathy_fig1_flagship_overview.png)
 
 > 🎬 **20-Second Broadcast Explainer Video:** [`assets/gemma4_telepathy_demo.mp4`](assets/gemma4_telepathy_demo.mp4)
