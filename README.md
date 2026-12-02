@@ -3,7 +3,9 @@
 **Direct Inter-Model Continuous Thought Communication Across 2026 Frontier Models**
 *(`google/gemma-4-26B-A4B-it`, `google/gemma-4-E4B-it`, `google/gemma-4-E2B-it`, and `Qwen/Qwen3.5-9B`)*
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE) [![Hugging Face Bridges](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Telepathy%20Bridges-yellow)](https://huggingface.co/ashishshroti14/gemma4-telepathy-bridges)
+
+> 🤗 **Pre-fitted `.safetensors` Bridge Checkpoints:** https://huggingface.co/ashishshroti14/gemma4-telepathy-bridges (`26B→E4B`, `26B→E2B`, `26B→E4B GSM8K`, `Qwen3.5-9B→E4B`)
 
 Can two distinct open-weight models communicate directly via continuous latent vectors — **without transmitting discrete text and without updating a single weight of the receiving model?**
 
