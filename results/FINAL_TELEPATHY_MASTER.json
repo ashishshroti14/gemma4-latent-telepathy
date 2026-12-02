@@ -1,0 +1,591 @@
+{
+  "project": "Gemma-4 Latent Telepathy: Direct Inter-Model Continuous Thought Communication",
+  "models": [
+    "google/gemma-4-26B-A4B-it (d=2816, 30L MoE)",
+    "google/gemma-4-E4B-it (d=2560, 42L, 100% Frozen Receiver)",
+    "google/gemma-4-E2B-it (d=1536, Ultra-Tiny Edge Receiver)",
+    "Qwen/Qwen3.5-9B (d=4096, 32L Hybrid Gated-DeltaNet Cross-Species Sender)"
+  ],
+  "w0_cloud_to_edge_e4b": {
+    "blind_solo": {
+      "em": 4.2,
+      "f1": 8.9
+    },
+    "full_text_oracle": {
+      "em": 95.0,
+      "f1": 85.9
+    },
+    "layer_tomography": {
+      "layers": [
+        1,
+        4,
+        8,
+        14,
+        20,
+        26
+      ],
+      "zs_em": [
+        74.2,
+        62.5,
+        55.8,
+        35.0,
+        10.8,
+        38.3
+      ],
+      "zs_f1": [
+        75.1,
+        63.3,
+        58.2,
+        44.6,
+        17.1,
+        48.0
+      ],
+      "sham_em": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ft_translator_l1_3seeds": {
+      "em_seeds": [
+        78.3,
+        80.0,
+        77.5
+      ],
+      "f1_seeds": [
+        78.6,
+        79.6,
+        78.6
+      ],
+      "em_mean": 78.6,
+      "em_std": 1.0,
+      "f1_mean": 78.9,
+      "f1_std": 0.5,
+      "sham_em": 0.0,
+      "sham_f1": 0.5,
+      "noise_em": 0.8,
+      "noise_f1": 4.2
+    },
+    "rate_distortion": {
+      "K": [
+        "8",
+        "16",
+        "32",
+        "48",
+        "64",
+        "Full (~82)"
+      ],
+      "kb": [
+        40,
+        80,
+        160,
+        240,
+        320,
+        410
+      ],
+      "salience_em": [
+        0.0,
+        3.3,
+        10.8,
+        27.5,
+        43.3,
+        78.6
+      ],
+      "salience_f1": [
+        1.6,
+        5.2,
+        16.6,
+        39.2,
+        49.5,
+        78.9
+      ],
+      "random_em": [
+        2.5,
+        3.8,
+        12.5,
+        21.2,
+        37.5,
+        78.6
+      ],
+      "avgpool_em": [
+        0.0,
+        0.0,
+        8.8,
+        13.8,
+        36.2,
+        78.6
+      ],
+      "text_k_em": [
+        20.0,
+        33.8,
+        63.7,
+        82.5,
+        86.2,
+        95.0
+      ]
+    }
+  },
+  "w1_edge_e2b_and_gsm8k": {
+    "e2b": {
+      "blind_em": 3.3,
+      "blind_f1": 7.0,
+      "zs_ridge_em": 65.8,
+      "zs_ridge_f1": 60.4,
+      "ft_full_em": 70.8,
+      "ft_full_f1": 65.1,
+      "ft_k32_em": 19.2,
+      "ft_k16_em": 8.3,
+      "sham_em": 0.0,
+      "sham_f1": 1.4,
+      "noise_em": 10.0,
+      "oracle_em": 90.0,
+      "oracle_f1": 76.3
+    },
+    "gsm8k_math_telepathy": {
+      "teacher_26b_acc": 81.3,
+      "blind_e4b_acc": 16.7,
+      "blind_ms": 280.8,
+      "cot_e4b_acc": 27.5,
+      "cot_ms": 5831.9,
+      "cot_tok": 100.6,
+      "K_labels": [
+        "Blind\n(K=0)",
+        "K=8\n(40KB)",
+        "K=16\n(80KB)",
+        "K=32\n(160KB)",
+        "K=48\n(240KB)",
+        "Full\nThought",
+        "Shuffled\nSham",
+        "Noise\nControl"
+      ],
+      "accs": [
+        16.7,
+        32.7,
+        46.7,
+        64.7,
+        78.0,
+        86.7,
+        13.3,
+        16.0
+      ],
+      "ms": [
+        280.8,
+        265.6,
+        220.8,
+        173.1,
+        156.9,
+        157.0,
+        235.7,
+        238.3
+      ],
+      "toks": [
+        6.43,
+        6.95,
+        5.47,
+        3.94,
+        3.37,
+        2.66,
+        5.97,
+        6.06
+      ]
+    }
+  },
+  "w2_cross_species_qwen9b_to_gemma4": {
+    "layers": [
+      2,
+      6,
+      12,
+      18
+    ],
+    "ridge_cosines": [
+      0.7746,
+      0.7618,
+      0.675,
+      0.6704
+    ],
+    "ft_best_cosine": 0.8412,
+    "blind_em": 4.2,
+    "blind_f1": 8.9,
+    "zs_em": 17.5,
+    "zs_f1": 33.2,
+    "ft_full_em": 20.8,
+    "ft_full_f1": 39.8,
+    "ft_k48_f1": 34.7,
+    "ft_k32_f1": 23.6,
+    "ft_k16_f1": 18.6,
+    "sham_em": 0.0,
+    "sham_f1": 0.7,
+    "noise_em": 0.0,
+    "noise_f1": 0.6
+  },
+  "w3_hivemind_hotpotqa": {
+    "n": 140,
+    "arms": [
+      "Blind\nSolver C",
+      "Agent A\nOnly",
+      "Shuffled-B\nSham",
+      "Agent B\nOnly",
+      "Hive-Mind\n[V_A; V_B]",
+      "Full-Text\nOracle"
+    ],
+    "em": [
+      10.0,
+      22.9,
+      17.1,
+      42.9,
+      55.7,
+      71.4
+    ],
+    "f1": [
+      16.9,
+      29.1,
+      22.4,
+      49.5,
+      65.1,
+      77.0
+    ],
+    "k32_plus_k32_em": 13.6,
+    "three_agent_em": 10.7
+  },
+  "w4_sensory_and_wiretap": {
+    "vision": {
+      "n": 90,
+      "arms": [
+        "Noise\nControl",
+        "Blind\nSolo",
+        "Shuffled\nImage",
+        "Sensory\nK=32 (8x)",
+        "Sensory\nK=64 (4x)",
+        "Seer Vision\nOracle",
+        "Sensory\nFull (256)"
+      ],
+      "acc": [
+        8.9,
+        16.7,
+        22.2,
+        80.0,
+        81.1,
+        91.1,
+        93.3
+      ]
+    },
+    "wiretap": {
+      "layers": [
+        "L0\n(Embed)",
+        "L4",
+        "L8",
+        "L14",
+        "L20"
+      ],
+      "utility_em": [
+        72.2,
+        0.0,
+        0.0,
+        2.2,
+        1.1
+      ],
+      "sham_em": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tok_leak": [
+        98.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ans_leak": [
+        91.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "ticagentd_boost_v2": {
+    "b0_sender_distilled_compression": {
+      "avg_slots": 33.0,
+      "K": [
+        8,
+        16,
+        24,
+        32
+      ],
+      "distilled_em": [
+        22.5,
+        30.8,
+        37.5,
+        42.5
+      ],
+      "distilled_f1": [
+        30.3,
+        40.9,
+        47.1,
+        51.2
+      ],
+      "raw_salience_em": [
+        0.0,
+        3.3,
+        7.0,
+        10.8
+      ],
+      "matched_text_f1": [
+        25.0,
+        36.2,
+        48.8,
+        61.4
+      ],
+      "sham_k24_em": 0.0,
+      "sham_k24_f1": 0.3
+    },
+    "b1_cross_species_3seed_l2l6": {
+      "em_seeds": [
+        22.5,
+        22.5,
+        20.8
+      ],
+      "em_mean": 21.9,
+      "em_std": 0.8,
+      "f1_seeds": [
+        40.8,
+        41.1,
+        41.6
+      ],
+      "f1_mean": 41.2,
+      "f1_std": 0.3,
+      "gsm8k_blind_e4b": 17.5,
+      "gsm8k_qwen9b_k16": 21.7,
+      "qwen9b_teacher_acc": 50.0,
+      "gsm8k_status": "Partial earlier run from task-3429. The completed rerun is under portfolio_polish."
+    },
+    "b2_real_chartqa_cross_scale_vision": {
+      "dataset": "HuggingFaceM4/ChartQA",
+      "n": 80,
+      "cross_scale_vis_cosine": 0.7286,
+      "blind_solo": 7.5,
+      "e4b_sham": 7.5,
+      "cross_26b_sham": 7.5,
+      "e4b_k64": 20.0,
+      "cross_26b_k64": 10.0,
+      "cross_26b_to_e4b_full": 47.5,
+      "e4b_to_e4b_full": 48.8,
+      "seer_e4b_oracle": 57.5
+    },
+    "b3_adversarial_stealth_wiretap_pareto": {
+      "lambdas": [
+        0.0,
+        0.5,
+        1.5,
+        4.0,
+        10.0
+      ],
+      "utility_em": [
+        57.8,
+        46.7,
+        47.8,
+        37.8,
+        42.2
+      ],
+      "utility_f1": [
+        65.3,
+        50.1,
+        53.5,
+        47.9,
+        51.1
+      ],
+      "tok_leak": [
+        98.1,
+        97.8,
+        85.7,
+        59.9,
+        62.9
+      ],
+      "ans_leak": [
+        91.1,
+        90.0,
+        87.8,
+        55.6,
+        71.1
+      ]
+    }
+  },
+  "portfolio_polish": {
+    "runs": {
+      "cross": {
+        "app_id": "ap-HIFQO60kKBSRg1ufTvPPAT",
+        "profile": "ticagentd",
+        "accelerator": "H100",
+        "volume": "ticagentd-latent-vol",
+        "volume_directory": "/portfolio_polish/dec01-v1",
+        "result_files": [
+          "gsm8k.json",
+          "gsm8k_reverse.json"
+        ],
+        "status": "completed",
+        "billed_cost_usd": "1.26607598"
+      },
+      "audit": {
+        "app_id": "ap-kN69udCO9B7qKMCBTFWLVC",
+        "profile": "ticagentd",
+        "accelerator": "H100",
+        "volume": "ticagentd-latent-vol",
+        "volume_directory": "/portfolio_polish/dec01-v1",
+        "result_files": [
+          "cotrain.json"
+        ],
+        "status": "completed",
+        "billed_cost_usd": "0.35937097"
+      }
+    },
+    "cross_species_gsm8k": {
+      "qwen_to_gemma": {
+        "worker_id": 1,
+        "sender": "Qwen/Qwen3.5-9B",
+        "receiver": "google/gemma-4-E4B-it",
+        "sender_layers": [
+          2,
+          6
+        ],
+        "cross_species_gsm8k": {
+          "teacher_acc": 0.5333,
+          "blind_e4b": {
+            "acc": 0.175,
+            "hits": 21,
+            "n": 120,
+            "avg_tok": 6.43,
+            "ms_per_q": 581.1
+          },
+          "qwen9b_to_gemma4_K16": {
+            "acc": 0.225,
+            "hits": 27,
+            "n": 120,
+            "avg_tok": 5.42,
+            "ms_per_q": 436.7
+          },
+          "qwen9b_to_gemma4_K32": {
+            "acc": 0.2167,
+            "hits": 26,
+            "n": 120,
+            "avg_tok": 4.59,
+            "ms_per_q": 380.3
+          },
+          "qwen9b_to_gemma4_full": {
+            "acc": 0.25,
+            "hits": 30,
+            "n": 120,
+            "avg_tok": 2.99,
+            "ms_per_q": 311.2
+          },
+          "shuffled_sham": {
+            "acc": 0.1417,
+            "hits": 17,
+            "n": 120,
+            "avg_tok": 5.74,
+            "ms_per_q": 454.9
+          },
+          "noise": {
+            "acc": 0.1583,
+            "hits": 19,
+            "n": 120,
+            "avg_tok": 6.02,
+            "ms_per_q": 458.8
+          }
+        },
+        "n": 120,
+        "elapsed_s": 601.7
+      },
+      "gemma_to_qwen": {
+        "worker_id": 1,
+        "sender": "google/gemma-4-26B-A4B-it",
+        "receiver": "Qwen/Qwen3.5-4B",
+        "sender_layers": [
+          1,
+          6
+        ],
+        "cross_species_gsm8k": {
+          "teacher_acc": 0.65,
+          "blind_qwen4b": {
+            "acc": 0.0833,
+            "hits": 10,
+            "n": 120,
+            "avg_tok": 2.56,
+            "ms_per_q": 223.3
+          },
+          "gemma26b_to_qwen4b_K16": {
+            "acc": 0.1333,
+            "hits": 16,
+            "n": 120,
+            "avg_tok": 2.38,
+            "ms_per_q": 212.9
+          },
+          "gemma26b_to_qwen4b_K32": {
+            "acc": 0.175,
+            "hits": 21,
+            "n": 120,
+            "avg_tok": 2.31,
+            "ms_per_q": 212.3
+          },
+          "gemma26b_to_qwen4b_full": {
+            "acc": 0.1667,
+            "hits": 20,
+            "n": 120,
+            "avg_tok": 2.41,
+            "ms_per_q": 226.4
+          },
+          "shuffled_sham": {
+            "acc": 0.125,
+            "hits": 15,
+            "n": 120,
+            "avg_tok": 2.25,
+            "ms_per_q": 203.7
+          },
+          "noise": {
+            "acc": 0.1167,
+            "hits": 14,
+            "n": 120,
+            "avg_tok": 2.56,
+            "ms_per_q": 216.6
+          }
+        },
+        "n": 120,
+        "elapsed_s": 443.0
+      }
+    },
+    "receiver_wiretap_audit": {
+      "worker_id": 3,
+      "stealth_wiretap_pareto": [
+        {
+          "lambda_stealth": 4.0,
+          "utility_em": 0.2667,
+          "utility_f1": 0.3279,
+          "wiretap_tok_leak": 0.84,
+          "wiretap_ans_leak": 0.8,
+          "receiver": "frozen",
+          "rank": 0,
+          "receiver_trainable_parameters": 0,
+          "n": 90
+        },
+        {
+          "lambda_stealth": 4.0,
+          "utility_em": 0.5667,
+          "utility_f1": 0.6341,
+          "wiretap_tok_leak": 0.5905,
+          "wiretap_ans_leak": 0.6333,
+          "receiver": "lora",
+          "rank": 8,
+          "receiver_trainable_parameters": 2269184,
+          "n": 90
+        }
+      ],
+      "elapsed_s": 291.7
+    }
+  }
+}
