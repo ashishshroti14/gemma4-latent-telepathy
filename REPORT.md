@@ -111,7 +111,29 @@ Testing nearest-neighbor vocabulary wiretapping across injection depths `L_injec
 
 ---
 
-## 7. Artifacts & Reproducibility
+## 7. Implications, Potential Applications & Governance Framework
+
+Grounded strictly in our verified metrics (accounting honestly for wire-size math: `5 KB`/slot bf16 on `E4B` is larger than UTF-8 text on a WAN, but **20–100× smaller than full multi-layer KV caches** and `<1–3 ms` over cluster LAN/RDMA):
+
+### 7.1 Inference Systems & Edge Serving
+1. **Cross-Scale Vision Disaggregation (Heterogeneous EPD):** Current serving stacks (vLLM Disaggregated Encoder, SGLang EPD + Mooncake) bind vision encoders 1-to-1 to the same VLM scale. Demonstrating `26B-A4B Vision → Blind Text E4B` (`47.5%` on real `ChartQA` vs `7.5%` sham, `cos = 0.7286`; `93.3%` full / `80.0%` at `8×` compression on synthetic scenes) shows a centralized multimodal tier can feed **vision-stripped, text-only edge models** via a ~14–40 MB bridge — eliminating edge ViT compute/VRAM. *(Fine-grained OCR/charts require full spatial patches over LAN rather than aggressive `K=64` pruning.)*
+2. **Disaggregated Cloud Reasoning → Sub-200ms Edge Finalization:** Beaming `26B-A4B` reasoning states into frozen `E4B` yields `86.7%` GSM8K in `157.0 ms` (`2.66` output tokens, `37×` faster receiver latency than `E4B` CoT's `5,832 ms`). Most practical for **batched, cached, or async cloud plans** where the edge device performs fast local formatting, structured tool calls, or user-private follow-ups without burning battery on 100-token CoT loops.
+3. **Zero-Retrain Fleet Agility & Serving-Stack Design:** Because closed-form Ridge fits in `1.3s` (`+3s` Residual MLP) and receiver weights remain **100% frozen**, upgrading a cloud flagship only requires recalibrating and shipping a tiny `.safetensors` bridge — zero edge re-certification or LoRA swapping. Our U-shaped tomography (`L1: 74.2% → L20: 10.8% → L26: 38.3%`) further establishes an architectural rule: **tap early (`L1–L4`)** for early-exit factual prefill and inject at `L0` via PLE-zeroed `inputs_embeds` (~5-line vLLM/SGLang patch, avoiding intrusive per-layer KV-cache hooks).
+4. **Tight-Slot Edge Conditioning Requires Sender Distillation:** Naive pooling destroys token identity (`0.0%` at `K=16`), whereas sender-side distillation lifts `K=16` (`80 KB`) `9.3×` (`30.8% EM / 40.9% F1`, beating matched-16-token text F1 `36.2%`).
+
+### 7.2 Multi-Agent Orchestration & Cross-Ecosystem Interoperability
+1. **Parallel Read-and-Forward Worker Pools (`HotpotQA` 2-Hop Synthesis):** Siloed workers encode independent documents in parallel and stream `[V_A ; V_B]` straight into a frozen synthesizer (`55.7% EM / 65.1% F1` vs `17.1%` sham) without autoregressive intermediate summaries. *(Currently reliable at 2 full-context hops; scaling to 3+ workers requires sender-side distillation and slot gating to suppress distractor interference.)*
+2. **Cross-Vendor Fact Handoff & 1.3s Compatibility Screening:** Word-span Ridge alignment (`Qwen3.5-9B → Frozen Gemma-4-E4B`, `41.2% ± 0.3% F1` vs `0.7%` sham, `cos = 0.8412`) operationalizes the Platonic Representation Hypothesis as a sub-2-second CI/routing compatibility probe across open-weight families (effective for entity/lexical grounding at `L1–L6`; cross-species multi-step arithmetic remains an open gap).
+3. **Workflow Isolation — Explicitly Not Cryptographic Privacy:** Siloing workers prevents peer-to-peer context leakage and indirect prompt-injection sprawl across departments, while keeping Solver C's Layer-0 input auditable by enterprise DLP/safety monitors in real time. Because Layer-0 vectors are `98.3%` token-readable, cryptographic confidentiality still requires standard TLS/RBAC/TEEs.
+
+### 7.3 Frontier AI Safety, Governance & Interpretability
+1. **Vocabulary-Anchored "Glass-Box" Governance Primitive:** While continuous transfer blinds output-only CoT monitors (`101 tok → 2.7 tok` on GSM8K), mandating **weight-frozen receivers + Layer-0-only latent ingress** restores oversight: a zero-cost `E_vocab` nearest-neighbor wiretap decodes `98.3%` of exact tokens (`91.1%` of answers) before the receiver executes, enabling real-time text safety filtering on continuous latent buses.
+2. **Structural Resistance to Smuggling vs. the Co-Training Danger:** Zero-shot mid-layer smuggling (`L4–L20`) destroys task utility (`0.0–2.2%`), and explicit adversarial stealth training (`λ = 0..10`) into a frozen receiver incurs a `-20 pp` EM tax while still leaving `55.6–71.1%` of answers readable. *(Caveats: defenders should use top-k/semantic monitors rather than argmax alone, non-lexical vision packets lack a 1-to-1 word table, and any end-to-end **co-training of receiver weights** breaks the vocabulary anchor and must be governed as an opaque channel.)*
+3. **The Mechanistic "Monitorability Trough" (`L14–L20`):** Linear/embedding oversight tools are strong at input/output boundaries (`L0–L4`, `L26+`) but lose ~85% of factual decodability at `L20` (`10.8%`), pinpointing where mid-layer latent loops create interpretability blind spots.
+
+---
+
+## 8. Artifacts & Reproducibility
 - Canonical JSON: [FINAL_TELEPATHY_MASTER.json](results/FINAL_TELEPATHY_MASTER.json)
 - Suite script: [run_telepathy_suite.py](experiments/run_telepathy_suite.py)
 - 20-second Broadcast Demo MP4: [gemma4_telepathy_demo.mp4](assets/gemma4_telepathy_demo.mp4)
